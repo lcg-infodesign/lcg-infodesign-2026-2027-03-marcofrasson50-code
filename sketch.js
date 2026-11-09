@@ -21,7 +21,6 @@ let coloreSfondo = "#1E4A6E";
 let coloreTesto = "#FFFFFF";
 let coloreChiaro = "#B7CDE0";
 
-let maxPortata = 0;
 let maxArea = 0;
 
 let kmMax = 7000;
@@ -69,9 +68,6 @@ async function setup() {
       };
       fiumi.push(fiume);
 
-      if (fiume.portata > maxPortata) {
-        maxPortata = fiume.portata;
-      }
       if (fiume.area > maxArea) {
         maxArea = fiume.area;
       }
@@ -167,9 +163,9 @@ function disegnaAssi() {
   // testo allineato alla fine dell'asse
   text("lunghezza (km)", destra - textWidth("lunghezza (km)"), basso + 22);
 
-  translate(sinistra - 12, alto + textWidth("portata (m³/s)"));
+  translate(sinistra - 12, alto + textWidth("posizione per portata"));
   rotate(270);
-  text("portata (m³/s)", 0, 0);
+  text("posizione per portata", 0, 0);
   pop();
 }
 
